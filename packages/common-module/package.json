@@ -1,0 +1,27 @@
+{
+  "name": "@automation/common-module",
+  "type": "module",
+  "version": "1.0.0",
+  "license": "ISC",
+  "scripts": {
+    "lint": "NODE_OPTIONS=\"--loader ../../alias-loader.mjs --no-warnings\" eslint . --fix",
+    "zephyr:test-cycle:playwright": "NODE_OPTIONS=\"--loader ../../alias-loader.mjs --no-warnings\" node utils/reports/create-test-cycle.js",
+    "health-check:test": "NODE_OPTIONS=\"--loader ../../alias-loader.mjs --no-warnings\" node utils/health-check/test-health-check.js"
+  },
+  "dependencies": {
+    "@faker-js/faker": "^9.6.0",
+    "arangojs": "^10.1.2",
+    "args": "^5.0.3",
+    "axios": "^1.8.4",
+    "glob": "^11.0.1",
+    "knex": "^3.1.0",
+    "moment": "^2.30.1",
+    "moment-timezone": "^0.5.47",
+    "pg": "^8.13.3",
+    "tedious": "^18.6.1"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^15.5.0"
+  }
+}

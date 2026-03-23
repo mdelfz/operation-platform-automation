@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@common/*": [
+        "packages/common-module/*"
+      ],
+      "@fixtures/*": [
+        "packages/common-module/fixtures/*"
+      ],
+      "@web/*": [
+        "packages/web-automation/*"
+      ]
+    }
+  }
+}

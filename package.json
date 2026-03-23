@@ -1,0 +1,29 @@
+{
+  "name": "operation-platform-automation",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "lint:web": "npm run lint --workspace=packages/web-automation",
+    "test:web": "npm run test --workspace=packages/web-automation",
+    "test:web:ui": "npm run test:ui --workspace=packages/web-automation",
+    "test:web:headed": "npm run test:headed --workspace=packages/web-automation",
+    "report:web": "npm run report --workspace=packages/web-automation",
+    "codegen:web": "npm run codegen --workspace=packages/web-automation",
+    "prepare": "husky"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.1",
+    "@eslint/js": "^9.23.0",
+    "@stylistic/eslint-plugin-js": "^4.2.0",
+    "eslint": "^9.23.0",
+    "eslint-plugin-check-file": "^3.1.0",
+    "globals": "^16.0.0"
+  }
+}
