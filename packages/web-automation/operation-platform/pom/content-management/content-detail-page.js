@@ -15,16 +15,15 @@ export default class ContentDetailPage {
     this.simpanButton = page.getByRole('button', { name: 'Simpan' });
   }
 
-  async nonaktifkanContentAction() {
+  async nonaktifkanContentAction({ judul } = {}) {
     await test.step('[Content Management] Nonaktifkan content', async () => {
       await this.setRowsPerPage();
-      await this.goToNextPageIfNotFound(this.contentListPage.firstRilisRow);
-      const judul = await this.contentListPage.firstRilisRow.locator('td').first().innerText();
-      await this.contentListPage.lihatButtonRilis.click();
+      const targetRow = this.page.locator('[data-testid^="tableRow"]').filter({ hasText: judul });
+      await targetRow.getByRole('button', { name: 'Lihat' }).click();
       await this.page.waitForURL('**/content-management/**');
       await this.nonaktifkanButton.click();
       await this.page.getByTestId('confirmationButtonSubmit').click();
-      await expect(this.page.getByTestId('toastSuccess')).toBeVisible();
+      await expect(this.page.getByTestId('toastSuccess').first()).toBeVisible();
       await this.page.goBack();
       await expect(
         this.page.locator('[data-testid^="tableRow"]').filter({ hasText: judul })
@@ -32,16 +31,15 @@ export default class ContentDetailPage {
     });
   }
 
-  async hapusContentAction() {
+  async hapusContentAction({ judul } = {}) {
     await test.step('[Content Management] Hapus content', async () => {
       await this.setRowsPerPage();
-      await this.goToNextPageIfNotFound(this.contentListPage.firstRilisRow);
-      const judul = await this.contentListPage.firstRilisRow.locator('td').first().innerText();
-      await this.contentListPage.lihatButtonRilis.click();
+      const targetRow = this.page.locator('[data-testid^="tableRow"]').filter({ hasText: judul });
+      await targetRow.getByRole('button', { name: 'Lihat' }).click();
       await this.page.waitForURL('**/content-management/**');
       await this.hapusButton.click();
       await this.page.getByTestId('confirmationButtonSubmit').click();
-      await expect(this.page.getByTestId('toastSuccess')).toBeVisible();
+      await expect(this.page.getByTestId('toastSuccess').first()).toBeVisible();
       await this.page.waitForURL('**/content-management');
       await expect(
         this.page.locator('[data-testid^="tableRow"]').filter({ hasText: judul })
@@ -49,16 +47,15 @@ export default class ContentDetailPage {
     });
   }
 
-  async aktifkanContentAction() {
+  async aktifkanContentAction({ judul } = {}) {
     await test.step('[Content Management] Aktifkan content', async () => {
       await this.setRowsPerPage();
-      await this.goToNextPageIfNotFound(this.contentListPage.firstTidakAktifRow);
-      const judul = await this.contentListPage.firstTidakAktifRow.locator('td').first().innerText();
-      await this.contentListPage.lihatButtonTidakAktif.click();
+      const targetRow = this.page.locator('[data-testid^="tableRow"]').filter({ hasText: judul });
+      await targetRow.getByRole('button', { name: 'Lihat' }).click();
       await this.page.waitForURL('**/content-management/**');
       await this.aktifkanButton.click();
       await this.page.getByTestId('confirmationButtonSubmit').click();
-      await expect(this.page.getByTestId('toastSuccess')).toBeVisible();
+      await expect(this.page.getByTestId('toastSuccess').first()).toBeVisible();
       await this.page.goBack();
       await expect(
         this.page.locator('[data-testid^="tableRow"]').filter({ hasText: judul })
@@ -67,11 +64,13 @@ export default class ContentDetailPage {
   }
 
   async ubahContentAction({
+    judul,
     deskripsi = faker.lorem.sentence()
   } = {}) {
     await test.step('[Content Management] Ubah content', async () => {
       await this.setRowsPerPage();
-      await this.contentListPage.lihatButtonMenungguRilis.click();
+      const targetRow = this.page.locator('[data-testid^="tableRow"]').filter({ hasText: judul });
+      await targetRow.getByRole('button', { name: 'Lihat' }).click();
       await this.page.waitForURL('**/content-management/**');
       await this.ubahButton.click();
       await this.page.waitForURL('**/content-management/**/edit');
@@ -79,7 +78,7 @@ export default class ContentDetailPage {
       await this.deskripsiField.fill(deskripsi);
       await this.simpanButton.click();
       await this.page.getByRole('button', { name: 'Ya' }).click();
-      await expect(this.page.getByTestId('toastSuccess')).toBeVisible();
+      await expect(this.page.getByTestId('toastSuccess').first()).toBeVisible();
     });
   }
 

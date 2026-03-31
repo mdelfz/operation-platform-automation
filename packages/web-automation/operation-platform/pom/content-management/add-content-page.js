@@ -29,6 +29,9 @@ export default class AddContentPage {
       await this.judulField.fill(judul);
       await this.linkField.fill(link);
       await this.tanggalRilisField.click();
+      if (tanggalRilis.month() !== moment().month()) {
+        await this.page.locator('button.rdrNextButton').click();
+      }
       await this.page.locator('button.rdrDay:not(.rdrDayDisabled):not(.rdrDayPassive)').filter({ hasText: new RegExp(`^${tanggalRilis.date()}$`) }).first().click();
       await this.page.getByRole('button', { name: 'Pilih' }).click();
       await this.deskripsiField.fill(deskripsi);
@@ -36,7 +39,8 @@ export default class AddContentPage {
       await this.page.getByRole('button', { name: 'Ya' }).click();
       await expect(this.page.getByTestId('toastSuccess')).toBeVisible();
       await this.page.waitForURL('**/content-management');
-      await expect(this.contentListPage.firstRow).toContainText(judul);
+      await expect(this.page.locator('[data-testid^="tableRow"]').filter({ hasText: judul })).toBeVisible();
     });
+    return judul;
   }
 }

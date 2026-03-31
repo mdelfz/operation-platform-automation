@@ -27,22 +27,31 @@ test.describe('Content Management', () => {
   });
 
   test('should be able to edit content', async ({ page }) => {
+    const addContentPage = new AddContentPage(page);
     const contentDetailPage = new ContentDetailPage(page);
-    await contentDetailPage.ubahContentAction();
+    const judul = await addContentPage.addContentAction();
+    await contentDetailPage.ubahContentAction({ judul });
   });
 
   test('should be able to hapus content', async ({ page }) => {
+    const addContentPage = new AddContentPage(page);
     const contentDetailPage = new ContentDetailPage(page);
-    await contentDetailPage.hapusContentAction();
+    const judul = await addContentPage.addContentAction();
+    await contentDetailPage.hapusContentAction({ judul });
   });
 
   test('should be able to nonaktifkan content', async ({ page }) => {
+    const addContentPage = new AddContentPage(page);
     const contentDetailPage = new ContentDetailPage(page);
-    await contentDetailPage.nonaktifkanContentAction();
+    const judul = await addContentPage.addContentAction();
+    await contentDetailPage.nonaktifkanContentAction({ judul });
   });
 
   test('should be able to aktifkan content', async ({ page }) => {
+    const addContentPage = new AddContentPage(page);
     const contentDetailPage = new ContentDetailPage(page);
-    await contentDetailPage.aktifkanContentAction();
+    const judul = await addContentPage.addContentAction();
+    await contentDetailPage.nonaktifkanContentAction({ judul });
+    await contentDetailPage.aktifkanContentAction({ judul });
   });
 });
