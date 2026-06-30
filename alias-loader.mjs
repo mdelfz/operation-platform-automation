@@ -4,6 +4,7 @@ const aliasRoots = [
   ['@common', new URL('./packages/common-module/', import.meta.url)],
   ['@fixtures', new URL('./packages/common-module/fixtures/', import.meta.url)],
   ['@web', new URL('./packages/web-automation/', import.meta.url)],
+  ['@api', new URL('./packages/api-automation/', import.meta.url)],
 ];
 
 export async function resolve(specifier, context, nextResolve) {

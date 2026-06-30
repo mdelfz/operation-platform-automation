@@ -1,0 +1,16 @@
+{
+  "name": "@automation/api",
+  "type": "module",
+  "version": "1.0.0",
+  "license": "ISC",
+  "scripts": {
+    "test": "NODE_OPTIONS=\"--loader ../../alias-loader.mjs --no-warnings\" playwright test",
+    "report": "NODE_OPTIONS=\"--loader ../../alias-loader.mjs --no-warnings\" playwright show-report"
+  },
+  "dependencies": {
+    "@faker-js/faker": "^9.6.0",
+    "@playwright/test": "^1.51.1",
+    "ajv": "^8.17.1",
+    "axios": "^1.8.4"
+  }
+}

@@ -13,6 +13,8 @@
     "test:web:headed": "npm run test:headed --workspace=packages/web-automation",
     "report:web": "npm run report --workspace=packages/web-automation",
     "codegen:web": "npm run codegen --workspace=packages/web-automation",
+    "test:api": "npm run test --workspace=packages/api-automation",
+    "report:api": "npm run report --workspace=packages/api-automation",
     "prepare": "husky"
   },
   "engines": {
